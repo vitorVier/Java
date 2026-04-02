@@ -3,9 +3,8 @@ package com.bank.models;
 import java.math.BigDecimal;
 
 import com.bank.exceptions.InsufficientBalanceException;
-import com.bank.interfaces.AccountMovement;
 
-public abstract class Account implements AccountMovement {
+public abstract class Account {
     private String accountNumber;
     private BigDecimal balance;
     private User user;
@@ -18,8 +17,7 @@ public abstract class Account implements AccountMovement {
 
     public void deposit(BigDecimal amount) {
         if (amount.compareTo(BigDecimal.ZERO) < 0) {
-            System.out.println("Invalid deposit amount");
-            return;
+            throw new IllegalArgumentException("Invalid deposit amount");
         }
         this.balance = this.balance.add(amount);
         System.out.println("Deposit successful. New balance: " + this.balance);
@@ -27,8 +25,7 @@ public abstract class Account implements AccountMovement {
 
     public void withdraw(BigDecimal amount) throws InsufficientBalanceException {
         if (amount.compareTo(BigDecimal.ZERO) < 0) {
-            System.out.println("Invalid withdrawal amount");
-            return;
+            throw new IllegalArgumentException("Invalid withdrawal amount");
         }
         if (amount.compareTo(this.balance) > 0) {
             throw new InsufficientBalanceException(this.balance, amount);

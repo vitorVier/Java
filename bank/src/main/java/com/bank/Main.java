@@ -8,6 +8,7 @@ import com.bank.models.Enterprise;
 import com.bank.models.Person;
 import com.bank.models.User;
 import com.bank.service.AccountManager;
+import com.bank.service.TransactionService;
 
 public class Main {
         public static void main(String[] args) {
@@ -21,9 +22,11 @@ public class Main {
                 CurrentAccount enterpriseCurrentAccount = new CurrentAccount("123456789", BigDecimal.valueOf(0), user2,
                                 BigDecimal.valueOf(500));
 
-                personCurrentAccount.deposit(BigDecimal.valueOf(500));
+                TransactionService transactionService = new TransactionService();
 
-                enterpriseCurrentAccount.deposit(BigDecimal.valueOf(200));
+                transactionService.deposit(personCurrentAccount, BigDecimal.valueOf(500));
+
+                transactionService.deposit(enterpriseCurrentAccount, BigDecimal.valueOf(200));
 
                 personCurrentAccount.transfer(enterpriseCurrentAccount, personCurrentAccount, BigDecimal.valueOf(100));
 
